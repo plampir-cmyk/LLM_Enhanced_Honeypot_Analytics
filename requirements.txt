@@ -1,0 +1,12 @@
+# Behavioural analysis dependencies.
+# The honeypot, decoys, playbooks and session capture use ONLY the Python
+# standard library and need nothing here. These packages power analysis/analyze.py
+# (feature tables, KMeans clustering, plots). If they are not installed, the
+# analysis automatically falls back to a pure-stdlib path that still produces the
+# CSV/JSON outputs (without the PNG plots) -- see the README.
+#
+# Tested with Python 3.13 on Windows.
+numpy>=1.24
+pandas>=2.0
+scikit-learn>=1.3
+matplotlib>=3.7

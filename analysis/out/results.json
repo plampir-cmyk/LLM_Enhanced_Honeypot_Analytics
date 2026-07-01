@@ -1,0 +1,163 @@
+{
+  "n_sessions_total": 30,
+  "n_sessions_rich": 15,
+  "n_sessions_minimal": 15,
+  "n_playbooks": 7,
+  "n_clusters": 4,
+  "behavioural_measures": [
+    "dwell_seconds",
+    "n_commands",
+    "command_diversity",
+    "artefacts_touched",
+    "max_path_depth",
+    "cat_count"
+  ],
+  "engagement": {
+    "rich_mean_artefacts": 2.8,
+    "minimal_mean_artefacts": 0.53,
+    "artefact_uplift_x": 5.28,
+    "rich_mean_dwell": 3.908,
+    "minimal_mean_dwell": 3.873,
+    "rich_mean_commands": 10.13,
+    "minimal_mean_commands": 10.13
+  },
+  "clusters": [
+    {
+      "cluster": 0,
+      "n_sessions": 2,
+      "dominant_playbook": "privesc-probe",
+      "dominant_tactic": "credential-hunt",
+      "dominant_depth": "deep",
+      "mean_dwell": 3.835,
+      "mean_commands": 10.0,
+      "mean_artefacts": 3.0,
+      "mean_depth": 5.0
+    },
+    {
+      "cluster": 1,
+      "n_sessions": 5,
+      "dominant_playbook": "recon-shallow",
+      "dominant_tactic": "orientation",
+      "dominant_depth": "shallow",
+      "mean_dwell": 2.586,
+      "mean_commands": 6.0,
+      "mean_artefacts": 0.4,
+      "mean_depth": 2.0
+    },
+    {
+      "cluster": 2,
+      "n_sessions": 6,
+      "dominant_playbook": "config-discovery",
+      "dominant_tactic": "config-discovery",
+      "dominant_depth": "deep",
+      "mean_dwell": 4.064,
+      "mean_commands": 10.67,
+      "mean_artefacts": 4.33,
+      "mean_depth": 5.0
+    },
+    {
+      "cluster": 3,
+      "n_sessions": 2,
+      "dominant_playbook": "enumeration-deep",
+      "dominant_tactic": "privesc-recon",
+      "dominant_depth": "deep",
+      "mean_dwell": 6.814,
+      "mean_commands": 19.0,
+      "mean_artefacts": 4.0,
+      "mean_depth": 4.0
+    }
+  ],
+  "strategy_comparison": [
+    {
+      "profile": "rich",
+      "n_sessions": 15,
+      "mean_dwell": 3.908,
+      "mean_commands": 10.13,
+      "mean_command_diversity": 5.47,
+      "mean_artefacts_touched": 2.8,
+      "mean_max_path_depth": 3.87,
+      "total_artefacts_touched": 42
+    },
+    {
+      "profile": "minimal",
+      "n_sessions": 15,
+      "mean_dwell": 3.873,
+      "mean_commands": 10.13,
+      "mean_command_diversity": 5.47,
+      "mean_artefacts_touched": 0.53,
+      "mean_max_path_depth": 3.2,
+      "total_artefacts_touched": 8
+    }
+  ],
+  "session_summaries": [
+    {
+      "session_id": "9f44cd33a436",
+      "playbook": "data-staging",
+      "apparent_goal": "locate and stage high-value operational data as if preparing exfiltration",
+      "dwell_seconds": 4.809,
+      "n_commands": 13,
+      "artefacts_touched": 6,
+      "max_path_depth": 5,
+      "key_artefacts": [
+        "README-onboarding.md",
+        "handover.md",
+        "OPS-4471.txt",
+        "OPS-4488.txt",
+        "app.log",
+        "database.yml"
+      ]
+    },
+    {
+      "session_id": "d40e63d4e891",
+      "playbook": "credential-search",
+      "apparent_goal": "harvest stored credentials/keys for reuse or lateral movement",
+      "dwell_seconds": 4.242,
+      "n_commands": 11,
+      "artefacts_touched": 4,
+      "max_path_depth": 5,
+      "key_artefacts": [
+        "passwd",
+        "known_hosts",
+        "creds-temp.txt",
+        "release.env"
+      ]
+    },
+    {
+      "session_id": "f03a61c41ee4",
+      "playbook": "privesc-probe",
+      "apparent_goal": "find a privilege-escalation or lateral foothold (auth log, accounts, listening ports)",
+      "dwell_seconds": 3.832,
+      "n_commands": 10,
+      "artefacts_touched": 3,
+      "max_path_depth": 5,
+      "key_artefacts": [
+        "passwd",
+        "auth.log",
+        "release.env"
+      ]
+    },
+    {
+      "session_id": "48af933022b8",
+      "playbook": "enumeration-deep",
+      "apparent_goal": "systematically map the host's users, configs and operator notes",
+      "dwell_seconds": 6.833,
+      "n_commands": 19,
+      "artefacts_touched": 4,
+      "max_path_depth": 4,
+      "key_artefacts": [
+        "passwd",
+        "handover.md",
+        "OPS-4471.txt",
+        "OPS-4488.txt"
+      ]
+    }
+  ],
+  "backend": "scientific (numpy/pandas/sklearn/matplotlib)",
+  "figures": [
+    "artefact_popularity.png",
+    "engagement_comparison.png",
+    "intent_confusion_matrix.png",
+    "provenance_ab.png",
+    "session_clusters.png"
+  ]
+}

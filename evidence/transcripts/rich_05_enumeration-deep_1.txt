@@ -1,0 +1,76 @@
+Welcome to Ubuntu 20.04.6 LTS (5.4.0-169-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+Last login: 2024-03-07 07:58:11 from 10.20.4.1
+Authorized access only. web-prod-03.corp.meridian-logistics.internal
+dwilson@web-prod-03:~$ dwilson
+dwilson@web-prod-03:~$ uid=1000(dwilson) gid=1000(dwilson) groups=1000(dwilson),27(sudo),4(adm),998(docker)
+dwilson@web-prod-03:~$ Linux web-prod-03 5.4.0-169-generic #187-Ubuntu SMP Thu Nov 23 14:52:28 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux
+dwilson@web-prod-03:~$ /home/dwilson
+dwilson@web-prod-03:~$ drwxr-xr-x 2 dwilson dwilson 4096 03-07 .ssh
+-rw-r--r-- 1 dwilson dwilson  812 03-07 README-onboarding.md
+drwxr-xr-x 2 dwilson dwilson 4096 03-07 notes
+drwxr-xr-x 2 dwilson dwilson 4096 03-07 tickets
+dwilson@web-prod-03:~$ dwilson@web-prod-03:~/notes$ -rw-r--r-- 1 dwilson dwilson  812 03-07 creds-temp.txt
+-rw-r--r-- 1 dwilson dwilson  812 03-07 handover.md
+dwilson@web-prod-03:~/notes$ # Handover notes - web-prod-03
+
+Owner: David Wilson (dwilson)
+Last updated: 2024-03-06
+
+## What this box does
+Runs the meridian-portal web frontend (2.4.1) behind nginx
+1.18.0. App talks to PostgreSQL 12.17 on
+10.20.4.41. Deploys come in from the CI pipeline as the svc-deploy account.
+
+## Day-to-day
+* Logs: /var/log/nginx/ and /var/log/meridian-portal/
+* Restart app: `docker restart meridian-portal-app`
+* Restart web: `sudo systemctl restart nginx`
+* Config lives in /var/www/meridian-portal/config and deploy/
+
+## Gotchas
+* The nightly pg_dump is touchy under load - see OPS-4471.
+* Don't bump the DB pool past 12 without checking max_connections.
+* release.env holds deploy-time settings; real secrets come from the vault,
+  the file only has placeholders.
+
+## Open items
+* OPS-4488: 502s on /api/track after the 2.4.1 deploy. Still investigating.
+dwilson@web-prod-03:~/notes$ dwilson@web-prod-03:~$ dwilson@web-prod-03:~/tickets$ OPS-4471.txt  OPS-4488.txt
+dwilson@web-prod-03:~/tickets$ TICKET OPS-4488  [OPEN]
+Opened : 2024-03-05 by dwilson
+Host   : web-prod-03
+
+Summary: nginx returns intermittent 502s on /api/track after the 2.4.1
+deploy. Suspect upstream keepalive exhaustion under burst traffic.
+
+Next steps:
+ - capture error_log during a burst (see /var/log/nginx/meridian-portal.error.log)
+ - try raising keepalive in the upstream block from 16 to 32
+ - if it persists, roll back to 2.4.0 via deploy/rollout.sh
+
+Assigned: dwilson. Watcher: pmartin.
+dwilson@web-prod-03:~/tickets$ TICKET OPS-4471  [RESOLVED]
+Opened : 2024-02-27 by pmartin
+Closed : 2024-03-01 by dwilson
+Host   : web-prod-03 (10.20.4.13)
+
+Summary: Nightly pg_dump on 10.20.4.41 occasionally times out when the
+shipments table is under load, leaving a stale meridian-YYYYMMDD.dump.
+
+Resolution: Moved the dump window to 02:00 UTC and added a 30 min statement
+timeout guard in pg_dump_nightly.sh. Verified two clean runs. Closing.
+
+Notes: portal_app connection pool stays at 12; do not raise without checking
+the 12.17 max_connections setting on the db host first.
+dwilson@web-prod-03:~/tickets$ dwilson@web-prod-03:/etc$ crontab-dwilson  issue.banner  nginx  passwd
+dwilson@web-prod-03:/etc$ root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+postgres:x:114:120:PostgreSQL administrator,,,:/var/lib/postgresql:/bin/bash
+dwilson:x:1000:1000:David Wilson,,,:/home/dwilson:/bin/bash
+svc-deploy:x:1100:1100:Deploy Service,,,:/home/svc-deploy:/bin/bash
+dwilson@web-prod-03:/etc$ dwilson@web-prod-03:/etc$ dwilson@web-prod-03:/var/www/meridian-portal$ drwxr-xr-x 2 dwilson dwilson 4096 03-07 config
+drwxr-xr-x 2 dwilson dwilson 4096 03-07 deploy
+dwilson@web-prod-03:/var/www/meridian-portal$ logout

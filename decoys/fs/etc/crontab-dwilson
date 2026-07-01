@@ -1,0 +1,5 @@
+# crontab for dwilson on web-prod-03
+# m h  dom mon dow   command
+*/5 * * * * /var/www/meridian-portal/deploy/healthcheck.sh >> /var/log/meridian-portal/health.log 2>&1
+0   2 * * * /usr/local/bin/pg_dump_nightly.sh
+30  3 * * 0 /var/www/meridian-portal/deploy/rotate_logs.sh

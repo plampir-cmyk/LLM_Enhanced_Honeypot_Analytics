@@ -1,0 +1,25 @@
+# /etc/nginx/sites-available/meridian-portal
+# Managed by deploy pipeline. Last change: 2024-03-04
+upstream meridian-portal_app {
+    server 127.0.0.1:8080;
+    keepalive 16;
+}
+
+server {
+    listen 80;
+    server_name web-prod-03.corp.meridian-logistics.internal;
+
+    access_log /var/log/nginx/meridian-portal.access.log;
+    error_log  /var/log/nginx/meridian-portal.error.log warn;
+
+    location / {
+        proxy_pass http://meridian-portal_app;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    location /healthz {
+        access_log off;
+        return 200 "ok\n";
+    }
+}

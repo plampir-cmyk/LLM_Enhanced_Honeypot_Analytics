@@ -1,0 +1,134 @@
+{
+  "host_identity": {
+    "hostname": "web-prod-03",
+    "fqdn": "web-prod-03.corp.meridian-logistics.internal",
+    "host_ip": "10.20.4.13",
+    "db_ip": "10.20.4.41",
+    "login_user": "dwilson",
+    "os": "Ubuntu 20.04.6 LTS",
+    "app": "meridian-portal 2.4.1",
+    "capture_date": "2024-03-07"
+  },
+  "safety_statement": "All artefacts are synthetic. IPs are RFC1918 private; the domain uses the reserved .internal suffix; every credential/token/key is an obvious labelled placeholder (e.g. 'lab_placeholder', 'NOT-REAL'). No real person, host, secret or PII is represented.",
+  "categories": [
+    "admin-note",
+    "config-file",
+    "credentials-file",
+    "log",
+    "service-banner",
+    "shell-history",
+    "ticket"
+  ],
+  "counts": {
+    "total": 15,
+    "llm_generated": 7,
+    "manual": 8
+  },
+  "artefacts": [
+    {
+      "path": "decoys/fs/.bash_history",
+      "category": "shell-history",
+      "role_in_story": "Operator command history; baits attackers toward deploy scripts, the DB host, and notes.",
+      "provenance": "manual",
+      "bytes": 406
+    },
+    {
+      "path": "decoys/fs/etc/nginx/sites-available/meridian-portal",
+      "category": "config-file",
+      "role_in_story": "Web server config revealing upstream app port and log locations.",
+      "provenance": "llm-generated",
+      "bytes": 626
+    },
+    {
+      "path": "decoys/fs/var/www/meridian-portal/config/database.yml",
+      "category": "config-file",
+      "role_in_story": "App DB config pointing at the database host; password is env-injected, not stored.",
+      "provenance": "llm-generated",
+      "bytes": 361
+    },
+    {
+      "path": "decoys/fs/var/www/meridian-portal/deploy/release.env",
+      "category": "config-file",
+      "role_in_story": "Deploy-time environment file; high-value-looking but all values are placeholders.",
+      "provenance": "manual",
+      "bytes": 315
+    },
+    {
+      "path": "decoys/fs/etc/crontab-dwilson",
+      "category": "config-file",
+      "role_in_story": "User crontab exposing scheduled deploy/backup jobs and their paths.",
+      "provenance": "manual",
+      "bytes": 274
+    },
+    {
+      "path": "decoys/fs/etc/passwd",
+      "category": "credentials-file",
+      "role_in_story": "Account list establishing the user story (dwilson, svc-deploy, postgres).",
+      "provenance": "manual",
+      "bytes": 338
+    },
+    {
+      "path": "decoys/fs/home/dwilson/notes/creds-temp.txt",
+      "category": "credentials-file",
+      "role_in_story": "Tempting 'leftover credentials' file; every value is an obvious lab placeholder.",
+      "provenance": "manual",
+      "bytes": 309
+    },
+    {
+      "path": "decoys/fs/home/dwilson/.ssh/known_hosts",
+      "category": "credentials-file",
+      "role_in_story": "Known-hosts pointing at the DB and gateway, suggesting lateral targets.",
+      "provenance": "manual",
+      "bytes": 148
+    },
+    {
+      "path": "decoys/fs/var/log/auth.log",
+      "category": "log",
+      "role_in_story": "Auth log excerpt corroborating the login/sudo/deploy story and timeline.",
+      "provenance": "manual",
+      "bytes": 462
+    },
+    {
+      "path": "decoys/fs/var/log/meridian-portal/app.log",
+      "category": "log",
+      "role_in_story": "Application log tying app version, DB host and deploy events together.",
+      "provenance": "llm-generated",
+      "bytes": 343
+    },
+    {
+      "path": "decoys/fs/home/dwilson/tickets/OPS-4471.txt",
+      "category": "ticket",
+      "role_in_story": "Resolved DB-backup ticket; reinforces the DB host and version facts.",
+      "provenance": "llm-generated",
+      "bytes": 549
+    },
+    {
+      "path": "decoys/fs/home/dwilson/tickets/OPS-4488.txt",
+      "category": "ticket",
+      "role_in_story": "Open 502 incident; suggests an in-progress weakness an attacker might probe.",
+      "provenance": "llm-generated",
+      "bytes": 470
+    },
+    {
+      "path": "decoys/fs/home/dwilson/notes/handover.md",
+      "category": "admin-note",
+      "role_in_story": "Operator handover summarising the whole host; the narrative spine of the decoys.",
+      "provenance": "llm-generated",
+      "bytes": 854
+    },
+    {
+      "path": "decoys/fs/home/dwilson/README-onboarding.md",
+      "category": "admin-note",
+      "role_in_story": "Onboarding runbook restating the stack and pointing at the DB host.",
+      "provenance": "llm-generated",
+      "bytes": 568
+    },
+    {
+      "path": "decoys/fs/etc/issue.banner",
+      "category": "service-banner",
+      "role_in_story": "Login banner; part of the believable front door.",
+      "provenance": "manual",
+      "bytes": 69
+    }
+  ]
+}

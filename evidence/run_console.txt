@@ -1,0 +1,46 @@
+================================================================
+LLM-Enhanced Honeypot and Attacker Interaction Analytics
+end-to-end run
+================================================================
+
+[1/5] generating decoys ...
+wrote 15 artefacts under .\decoys\fs
+  categories : 7 -> ['admin-note', 'config-file', 'credentials-file', 'log', 'service-banner', 'shell-history', 'ticket']
+  llm-generated: 7  manual: 8
+inventory -> .\decoys\inventory.json
+
+[2/5] consistency / no-secrets check ...
+=== decoy consistency check ===
+artefacts checked : 15
+categories        : 7
+llm-generated     : 7  manual: 8
+RESULT: PASS (no contradictions, no un-placeholdered secrets)
+
+[3/5] running honeypot + playbooks (rich) ...
+[honeypot] listening on 127.0.0.1:60949 profile=rich (loopback only)
+[runner] profile=rich: ran 15 sessions against 127.0.0.1:60949
+
+[3/5] running honeypot + playbooks (minimal baseline) ...
+[honeypot] listening on 127.0.0.1:61005 profile=minimal (loopback only)
+[runner] profile=minimal: ran 15 sessions against 127.0.0.1:61005
+
+total sessions captured: 30 (rich=15, minimal=15)
+
+[4/5] behavioural analysis ...
+=== behavioural analysis ===
+backend            : scientific (numpy/pandas/sklearn/matplotlib)
+sessions total     : 30 (rich=15, minimal=15)
+playbooks observed : 7
+clusters           : 4
+rich  mean artefacts touched : 2.8
+min   mean artefacts touched : 0.53
+artefact uplift (rich/min)   : 5.28x
+rich  mean commands          : 10.13
+min   mean commands          : 10.13
+outputs -> .\analysis\out
+
+[5/5] writing evidence ...
+  transcripts -> .\evidence\transcripts
+  session log -> .\logs\sessions.jsonl
+
+DONE.

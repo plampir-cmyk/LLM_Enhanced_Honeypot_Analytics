@@ -1,0 +1,13 @@
+TICKET OPS-4471  [RESOLVED]
+Opened : 2024-02-27 by pmartin
+Closed : 2024-03-01 by dwilson
+Host   : web-prod-03 (10.20.4.13)
+
+Summary: Nightly pg_dump on 10.20.4.41 occasionally times out when the
+shipments table is under load, leaving a stale meridian-YYYYMMDD.dump.
+
+Resolution: Moved the dump window to 02:00 UTC and added a 30 min statement
+timeout guard in pg_dump_nightly.sh. Verified two clean runs. Closing.
+
+Notes: portal_app connection pool stays at 12; do not raise without checking
+the 12.17 max_connections setting on the db host first.

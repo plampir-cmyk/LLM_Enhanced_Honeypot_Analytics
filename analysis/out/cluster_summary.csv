@@ -1,0 +1,5 @@
+cluster,n_sessions,dominant_playbook,dominant_tactic,dominant_depth,mean_dwell,mean_commands,mean_artefacts,mean_depth
+0,2,privesc-probe,credential-hunt,deep,3.835,10.0,3.0,5.0
+1,5,recon-shallow,orientation,shallow,2.586,6.0,0.4,2.0
+2,6,config-discovery,config-discovery,deep,4.064,10.67,4.33,5.0
+3,2,enumeration-deep,privesc-recon,deep,6.814,19.0,4.0,4.0

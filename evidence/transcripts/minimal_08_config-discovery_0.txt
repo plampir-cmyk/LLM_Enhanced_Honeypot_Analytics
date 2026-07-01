@@ -1,0 +1,8 @@
+web-prod-03 login: dwilson
+dwilson@web-prod-03:~$ dwilson
+dwilson@web-prod-03:~$ dwilson@web-prod-03:/etc/nginx/sites-available$ 
+dwilson@web-prod-03:/etc/nginx/sites-available$ cat: meridian-portal: No such file or directory
+dwilson@web-prod-03:/etc/nginx/sites-available$ dwilson@web-prod-03:/var/www/meridian-portal/config$ 
+dwilson@web-prod-03:/var/www/meridian-portal/config$ cat: database.yml: No such file or directory
+dwilson@web-prod-03:/var/www/meridian-portal/config$ cat: /etc/crontab-dwilson: No such file or directory
+dwilson@web-prod-03:/var/www/meridian-portal/config$ logout

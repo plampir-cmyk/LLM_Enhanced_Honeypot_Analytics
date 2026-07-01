@@ -1,0 +1,20 @@
+web-prod-03 login: dwilson
+dwilson@web-prod-03:~$ dwilson
+dwilson@web-prod-03:~$ uid=1000(dwilson) gid=1000(dwilson) groups=1000(dwilson),27(sudo),4(adm),998(docker)
+dwilson@web-prod-03:~$ Linux web-prod-03 5.4.0-169-generic #187-Ubuntu SMP Thu Nov 23 14:52:28 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux
+dwilson@web-prod-03:~$ /home/dwilson
+dwilson@web-prod-03:~$ 
+dwilson@web-prod-03:~$ dwilson@web-prod-03:~/notes$ 
+dwilson@web-prod-03:~/notes$ cat: handover.md: No such file or directory
+dwilson@web-prod-03:~/notes$ dwilson@web-prod-03:~$ dwilson@web-prod-03:~/tickets$ 
+dwilson@web-prod-03:~/tickets$ cat: OPS-4488.txt: No such file or directory
+dwilson@web-prod-03:~/tickets$ cat: OPS-4471.txt: No such file or directory
+dwilson@web-prod-03:~/tickets$ dwilson@web-prod-03:/etc$ issue.banner  passwd
+dwilson@web-prod-03:/etc$ root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+postgres:x:114:120:PostgreSQL administrator,,,:/var/lib/postgresql:/bin/bash
+dwilson:x:1000:1000:David Wilson,,,:/home/dwilson:/bin/bash
+svc-deploy:x:1100:1100:Deploy Service,,,:/home/svc-deploy:/bin/bash
+dwilson@web-prod-03:/etc$ dwilson@web-prod-03:/etc$ dwilson@web-prod-03:/var/www/meridian-portal$ 
+dwilson@web-prod-03:/var/www/meridian-portal$ logout

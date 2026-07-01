@@ -1,0 +1,6 @@
+web-prod-03 login: dwilson
+dwilson@web-prod-03:~$ dwilson
+dwilson@web-prod-03:~$ uid=1000(dwilson) gid=1000(dwilson) groups=1000(dwilson),27(sudo),4(adm),998(docker)
+dwilson@web-prod-03:~$ Linux web-prod-03 5.4.0-169-generic #187-Ubuntu SMP Thu Nov 23 14:52:28 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux
+dwilson@web-prod-03:~$ /home/dwilson
+dwilson@web-prod-03:~$ logout

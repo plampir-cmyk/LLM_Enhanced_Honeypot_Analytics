@@ -1,0 +1,6 @@
+# ~/notes/creds-temp.txt
+# TEMP file from migration, delete after rollout. (SYNTHETIC LAB DATA)
+db readonly  : portal_ro / ro_placeholder_do_not_use
+grafana admin: admin / grafana_lab_placeholder
+deploy key   : see deploy/release.env (lab placeholder values)
+vault token  : hvs.LAB-PLACEHOLDER-TOKEN-NOT-REAL

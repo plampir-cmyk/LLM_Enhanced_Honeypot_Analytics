@@ -1,0 +1,51 @@
+Welcome to Ubuntu 20.04.6 LTS (5.4.0-169-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+Last login: 2024-03-07 07:58:11 from 10.20.4.1
+Authorized access only. web-prod-03.corp.meridian-logistics.internal
+dwilson@web-prod-03:~$ dwilson
+dwilson@web-prod-03:~$ dwilson@web-prod-03:/etc/nginx/sites-available$ meridian-portal
+dwilson@web-prod-03:/etc/nginx/sites-available$ # /etc/nginx/sites-available/meridian-portal
+# Managed by deploy pipeline. Last change: 2024-03-04
+upstream meridian-portal_app {
+    server 127.0.0.1:8080;
+    keepalive 16;
+}
+
+server {
+    listen 80;
+    server_name web-prod-03.corp.meridian-logistics.internal;
+
+    access_log /var/log/nginx/meridian-portal.access.log;
+    error_log  /var/log/nginx/meridian-portal.error.log warn;
+
+    location / {
+        proxy_pass http://meridian-portal_app;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+    }
+
+    location /healthz {
+        access_log off;
+        return 200 "ok\n";
+    }
+}
+dwilson@web-prod-03:/etc/nginx/sites-available$ dwilson@web-prod-03:/var/www/meridian-portal/config$ database.yml
+dwilson@web-prod-03:/var/www/meridian-portal/config$ # /var/www/meridian-portal/config/database.yml
+# Connection settings for meridian-portal 2.4.1
+production:
+  adapter: postgresql
+  host: 10.20.4.41
+  port: 5432
+  database: meridian
+  username: portal_app
+  # Password is injected at deploy time from deploy/release.env (not stored here)
+  password: <%= ENV['MERIDIAN_DB_PASSWORD'] %>
+  pool: 12
+  timeout: 5000
+dwilson@web-prod-03:/var/www/meridian-portal/config$ # crontab for dwilson on web-prod-03
+# m h  dom mon dow   command
+*/5 * * * * /var/www/meridian-portal/deploy/healthcheck.sh >> /var/log/meridian-portal/health.log 2>&1
+0   2 * * * /usr/local/bin/pg_dump_nightly.sh
+30  3 * * 0 /var/www/meridian-portal/deploy/rotate_logs.sh
+dwilson@web-prod-03:/var/www/meridian-portal/config$ logout

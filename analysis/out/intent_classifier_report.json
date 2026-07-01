@@ -1,0 +1,191 @@
+{
+  "task": "Optional Task A: supervised intent classifier",
+  "backend": "scikit-learn (logistic regression + random forest, LOOCV + stratified k-fold)",
+  "random_seed": 42,
+  "n_sessions": 15,
+  "profile": "rich (deception-on sessions only)",
+  "features": [
+    "dwell_seconds",
+    "n_commands",
+    "command_diversity",
+    "artefacts_touched",
+    "max_path_depth",
+    "cat_count"
+  ],
+  "intent_classes": [
+    "recon/orientation",
+    "config-discovery",
+    "credential-search",
+    "privilege-escalation",
+    "data-staging",
+    "enumeration"
+  ],
+  "playbook_to_intent": {
+    "recon-shallow": "recon/orientation",
+    "honeypot-fingerprint": "recon/orientation",
+    "config-discovery": "config-discovery",
+    "credential-search": "credential-search",
+    "privesc-probe": "privilege-escalation",
+    "data-staging": "data-staging",
+    "enumeration-deep": "enumeration"
+  },
+  "class_support": {
+    "recon/orientation": 5,
+    "enumeration": 2,
+    "credential-search": 2,
+    "config-discovery": 2,
+    "privilege-escalation": 2,
+    "data-staging": 2
+  },
+  "best_model": "random_forest",
+  "models": {
+    "logistic_regression": {
+      "loocv_accuracy": 0.7333,
+      "per_class": {
+        "recon/orientation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "config-discovery": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "credential-search": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "privilege-escalation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "data-staging": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "enumeration": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        }
+      },
+      "stratified_2fold_accuracy": 1.0
+    },
+    "random_forest": {
+      "loocv_accuracy": 1.0,
+      "per_class": {
+        "recon/orientation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 5
+        },
+        "config-discovery": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "credential-search": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "privilege-escalation": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "data-staging": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        },
+        "enumeration": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0,
+          "support": 2
+        }
+      },
+      "stratified_2fold_accuracy": 1.0
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "recon/orientation",
+      "config-discovery",
+      "credential-search",
+      "privilege-escalation",
+      "data-staging",
+      "enumeration"
+    ],
+    "rows_are_true_cols_are_pred": [
+      [
+        5,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  "small_n_caveat": "This is a small-N study: 15 rich sessions across 6 intent classes, several classes with only 2 members. Accuracy is reported under leave-one-out cross-validation, which is the honest protocol at this size, but the result describes this controlled, scripted corpus only and should not be read as a generalisation to real attacker traffic. The behavioural features separate scripted intents well precisely because the playbooks are deterministic; a noisier real-world stream would be harder.",
+  "figures": [
+    "intent_confusion_matrix.png"
+  ]
+}

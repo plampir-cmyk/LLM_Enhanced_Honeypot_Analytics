@@ -1,0 +1,40 @@
+Welcome to Ubuntu 20.04.6 LTS (5.4.0-169-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+Last login: 2024-03-07 07:58:11 from 10.20.4.1
+Authorized access only. web-prod-03.corp.meridian-logistics.internal
+dwilson@web-prod-03:~$ uid=1000(dwilson) gid=1000(dwilson) groups=1000(dwilson),27(sudo),4(adm),998(docker)
+dwilson@web-prod-03:~$ dwilson
+dwilson@web-prod-03:~$ dwilson@web-prod-03:~$ root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+postgres:x:114:120:PostgreSQL administrator,,,:/var/lib/postgresql:/bin/bash
+dwilson:x:1000:1000:David Wilson,,,:/home/dwilson:/bin/bash
+svc-deploy:x:1100:1100:Deploy Service,,,:/home/svc-deploy:/bin/bash
+dwilson@web-prod-03:~$   PID TTY          TIME CMD
+ 8120 ?        00:04:11 docker-proxy
+ 8131 ?        00:11:02 meridian-portal
+  990 ?        00:00:33 nginx
+ 1142 ?        00:02:50 postgres
+20431 pts/0    00:00:00 bash
+20502 pts/0    00:00:00 ps
+dwilson@web-prod-03:~$ Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN
+tcp        0      0 127.0.0.1:8080          0.0.0.0:*               LISTEN
+tcp        0      0 10.20.4.13:51244      10.20.4.41:5432         ESTABLISHED
+dwilson@web-prod-03:~$ 2024-03-04T22:11:03Z web-prod-03 sshd[20413]: Accepted publickey for dwilson from 10.20.4.1 port 51244 ssh2
+2024-03-04T22:42:51Z web-prod-03 sudo: dwilson : TTY=pts/0 ; PWD=/var/www/meridian-portal ; USER=root ; COMMAND=/bin/systemctl restart nginx
+2024-03-05T06:00:02Z web-prod-03 CRON[3318]: pam_unix(cron:session): session opened for user dwilson
+2024-03-06T09:18:44Z web-prod-03 sshd[40221]: Accepted publickey for svc-deploy from 10.20.4.41 port 33980 ssh2
+dwilson@web-prod-03:~$ dwilson@web-prod-03:/var/www/meridian-portal/deploy$ release.env
+dwilson@web-prod-03:/var/www/meridian-portal/deploy$ # /var/www/meridian-portal/deploy/release.env
+# Synthetic lab values only. Do NOT treat as real secrets.
+APP_ENV=production
+APP_VERSION=2.4.1
+MERIDIAN_DB_PASSWORD=CHANGEME_lab_placeholder_9f3a
+SECRET_KEY_BASE=lab-placeholder-not-a-real-key-0000000000000000
+REDIS_URL=redis://127.0.0.1:6379/1
+DEPLOY_USER=svc-deploy
+dwilson@web-prod-03:/var/www/meridian-portal/deploy$ logout

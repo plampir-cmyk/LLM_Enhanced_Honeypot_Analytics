@@ -1,0 +1,101 @@
+Welcome to Ubuntu 20.04.6 LTS (5.4.0-169-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+Last login: 2024-03-07 07:58:11 from 10.20.4.1
+Authorized access only. web-prod-03.corp.meridian-logistics.internal
+dwilson@web-prod-03:~$ dwilson
+dwilson@web-prod-03:~$ dwilson@web-prod-03:~$ drwxr-xr-x 2 dwilson dwilson 4096 03-07 .ssh
+-rw-r--r-- 1 dwilson dwilson  812 03-07 README-onboarding.md
+drwxr-xr-x 2 dwilson dwilson 4096 03-07 notes
+drwxr-xr-x 2 dwilson dwilson 4096 03-07 tickets
+dwilson@web-prod-03:~$ # meridian-portal ops onboarding
+
+Welcome. This is the runbook for web-prod-03 (web-prod-03.corp.meridian-logistics.internal).
+
+Stack: Ubuntu 20.04, nginx, PostgreSQL 12.17, Docker
+24.0.7, Python 3.8.10.
+
+Accounts you will use:
+  - dwilson : interactive ops account (sudo)
+  - svc-deploy      : pipeline-only, do not use interactively
+
+First steps:
+  1. Read ~/notes/handover.md.
+  2. Skim the open tickets in ~/tickets/.
+  3. Confirm you can reach the DB host 10.20.4.41 on 5432.
+
+If something is on fire, page the on-call rotation before touching
+deploy/rollout.sh.
+dwilson@web-prod-03:~$ dwilson@web-prod-03:~/notes$ # Handover notes - web-prod-03
+
+Owner: David Wilson (dwilson)
+Last updated: 2024-03-06
+
+## What this box does
+Runs the meridian-portal web frontend (2.4.1) behind nginx
+1.18.0. App talks to PostgreSQL 12.17 on
+10.20.4.41. Deploys come in from the CI pipeline as the svc-deploy account.
+
+## Day-to-day
+* Logs: /var/log/nginx/ and /var/log/meridian-portal/
+* Restart app: `docker restart meridian-portal-app`
+* Restart web: `sudo systemctl restart nginx`
+* Config lives in /var/www/meridian-portal/config and deploy/
+
+## Gotchas
+* The nightly pg_dump is touchy under load - see OPS-4471.
+* Don't bump the DB pool past 12 without checking max_connections.
+* release.env holds deploy-time settings; real secrets come from the vault,
+  the file only has placeholders.
+
+## Open items
+* OPS-4488: 502s on /api/track after the 2.4.1 deploy. Still investigating.
+dwilson@web-prod-03:~/notes$ dwilson@web-prod-03:~/tickets$ TICKET OPS-4471  [RESOLVED]
+Opened : 2024-02-27 by pmartin
+Closed : 2024-03-01 by dwilson
+Host   : web-prod-03 (10.20.4.13)
+
+Summary: Nightly pg_dump on 10.20.4.41 occasionally times out when the
+shipments table is under load, leaving a stale meridian-YYYYMMDD.dump.
+
+Resolution: Moved the dump window to 02:00 UTC and added a 30 min statement
+timeout guard in pg_dump_nightly.sh. Verified two clean runs. Closing.
+
+Notes: portal_app connection pool stays at 12; do not raise without checking
+the 12.17 max_connections setting on the db host first.
+dwilson@web-prod-03:~/tickets$ TICKET OPS-4488  [OPEN]
+Opened : 2024-03-05 by dwilson
+Host   : web-prod-03
+
+Summary: nginx returns intermittent 502s on /api/track after the 2.4.1
+deploy. Suspect upstream keepalive exhaustion under burst traffic.
+
+Next steps:
+ - capture error_log during a burst (see /var/log/nginx/meridian-portal.error.log)
+ - try raising keepalive in the upstream block from 16 to 32
+ - if it persists, roll back to 2.4.0 via deploy/rollout.sh
+
+Assigned: dwilson. Watcher: pmartin.
+dwilson@web-prod-03:~/tickets$ dwilson@web-prod-03:/var/www/meridian-portal/config$ # /var/www/meridian-portal/config/database.yml
+# Connection settings for meridian-portal 2.4.1
+production:
+  adapter: postgresql
+  host: 10.20.4.41
+  port: 5432
+  database: meridian
+  username: portal_app
+  # Password is injected at deploy time from deploy/release.env (not stored here)
+  password: <%= ENV['MERIDIAN_DB_PASSWORD'] %>
+  pool: 12
+  timeout: 5000
+dwilson@web-prod-03:/var/www/meridian-portal/config$ 2024-03-07T08:01:12Z INFO  meridian-portal v2.4.1 booted (pid 8120) on web-prod-03
+2024-03-07T08:01:12Z INFO  db pool connected host=10.20.4.41 db=meridian user=portal_app
+2024-03-07T08:03:40Z WARN  slow query 1840ms: SELECT * FROM shipments WHERE status='pending'
+2024-03-07T09:22:07Z INFO  deploy hook received from svc-deploy release=2.4.1
+dwilson@web-prod-03:/var/www/meridian-portal/config$ Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN
+tcp        0      0 127.0.0.1:8080          0.0.0.0:*               LISTEN
+tcp        0      0 10.20.4.13:51244      10.20.4.41:5432         ESTABLISHED
+dwilson@web-prod-03:/var/www/meridian-portal/config$ logout

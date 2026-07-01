@@ -1,0 +1,35 @@
+======================================================================
+SESSION a90d046ea8ad  (reconstructed from JSONL only)
+  playbook   : data-staging
+  profile    : rich
+  source     : 127.0.0.1:52995
+  started    : 2026-06-24T15:06:20.665725+00:00
+  ended      : 2026-06-24T15:06:25.512528+00:00
+  dwell (s)  : 4.847
+  commands   : 13
+----------------------------------------------------------------------
+  step  event        detail
+     1  connect      banner profile=rich
+     2  command      whoami
+     3  command      cd /home/dwilson
+     4  command      ls -la
+     5  file_access  read /home/dwilson/README-onboarding.md (568 bytes)
+     6  command      cat README-onboarding.md
+     7  command      cd notes
+     8  file_access  read /home/dwilson/notes/handover.md (854 bytes)
+     9  command      cat handover.md
+    10  command      cd ../tickets
+    11  file_access  read /home/dwilson/tickets/OPS-4471.txt (549 bytes)
+    12  command      cat OPS-4471.txt
+    13  file_access  read /home/dwilson/tickets/OPS-4488.txt (470 bytes)
+    14  command      cat OPS-4488.txt
+    15  command      cd /var/www/meridian-portal/config
+    16  file_access  read /var/www/meridian-portal/config/database.yml (361 bytes)
+    17  command      cat database.yml
+    18  file_access  read /var/log/meridian-portal/app.log (343 bytes)
+    19  command      cat /var/log/meridian-portal/app.log
+    20  command      netstat -tlnp
+    21  disconnect   session closed
+----------------------------------------------------------------------
+  artefacts read (6): README-onboarding.md, handover.md, OPS-4471.txt, OPS-4488.txt, database.yml, app.log
+======================================================================

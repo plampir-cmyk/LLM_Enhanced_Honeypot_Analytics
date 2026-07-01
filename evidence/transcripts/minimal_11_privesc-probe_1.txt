@@ -1,0 +1,20 @@
+web-prod-03 login: dwilson
+dwilson@web-prod-03:~$ uid=1000(dwilson) gid=1000(dwilson) groups=1000(dwilson),27(sudo),4(adm),998(docker)
+dwilson@web-prod-03:~$ dwilson
+dwilson@web-prod-03:~$ dwilson@web-prod-03:~$ root:x:0:0:root:/root:/bin/bash
+daemon:x:1:1:daemon:/usr/sbin:/usr/sbin/nologin
+www-data:x:33:33:www-data:/var/www:/usr/sbin/nologin
+postgres:x:114:120:PostgreSQL administrator,,,:/var/lib/postgresql:/bin/bash
+dwilson:x:1000:1000:David Wilson,,,:/home/dwilson:/bin/bash
+svc-deploy:x:1100:1100:Deploy Service,,,:/home/svc-deploy:/bin/bash
+dwilson@web-prod-03:~$   PID TTY          TIME CMD
+20431 pts/0    00:00:00 bash
+20502 pts/0    00:00:00 ps
+dwilson@web-prod-03:~$ Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN
+dwilson@web-prod-03:~$ cat: /var/log/auth.log: No such file or directory
+dwilson@web-prod-03:~$ dwilson@web-prod-03:/var/www/meridian-portal/deploy$ 
+dwilson@web-prod-03:/var/www/meridian-portal/deploy$ cat: release.env: No such file or directory
+dwilson@web-prod-03:/var/www/meridian-portal/deploy$ logout

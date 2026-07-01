@@ -1,0 +1,7 @@
+true\pred,recon/orientation,config-discovery,credential-search,privilege-escalation,data-staging,enumeration
+recon/orientation,5,0,0,0,0,0
+config-discovery,0,2,0,0,0,0
+credential-search,0,0,2,0,0,0
+privilege-escalation,0,0,0,2,0,0
+data-staging,0,0,0,0,2,0
+enumeration,0,0,0,0,0,2

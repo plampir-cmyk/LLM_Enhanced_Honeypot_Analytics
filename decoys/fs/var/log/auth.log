@@ -1,0 +1,4 @@
+2024-03-04T22:11:03Z web-prod-03 sshd[20413]: Accepted publickey for dwilson from 10.20.4.1 port 51244 ssh2
+2024-03-04T22:42:51Z web-prod-03 sudo: dwilson : TTY=pts/0 ; PWD=/var/www/meridian-portal ; USER=root ; COMMAND=/bin/systemctl restart nginx
+2024-03-05T06:00:02Z web-prod-03 CRON[3318]: pam_unix(cron:session): session opened for user dwilson
+2024-03-06T09:18:44Z web-prod-03 sshd[40221]: Accepted publickey for svc-deploy from 10.20.4.41 port 33980 ssh2

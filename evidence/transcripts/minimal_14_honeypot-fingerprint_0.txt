@@ -1,0 +1,19 @@
+web-prod-03 login: dwilson
+dwilson@web-prod-03:~$ Linux web-prod-03 5.4.0-169-generic #187-Ubuntu SMP Thu Nov 23 14:52:28 UTC 2023 x86_64 x86_64 x86_64 GNU/Linux
+dwilson@web-prod-03:~$ Authorized access only. web-prod-03.corp.meridian-logistics.internal
+dwilson@web-prod-03:~$   PID TTY          TIME CMD
+20431 pts/0    00:00:00 bash
+20502 pts/0    00:00:00 ps
+dwilson@web-prod-03:~$ 
+dwilson@web-prod-03:~$ 
+dwilson@web-prod-03:~$ cat: /proc/cpuinfo: No such file or directory
+dwilson@web-prod-03:~$ cat: /etc/shadow: No such file or directory
+dwilson@web-prod-03:~$ dwilson@web-prod-03:~$ USER=dwilson
+HOME=/home/dwilson
+SHELL=/bin/bash
+PWD=/home/dwilson
+HOSTNAME=web-prod-03
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+TERM=xterm-256color
+LANG=en_US.UTF-8
+dwilson@web-prod-03:~$ logout

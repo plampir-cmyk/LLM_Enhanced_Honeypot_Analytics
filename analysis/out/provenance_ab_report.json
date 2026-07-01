@@ -1,0 +1,70 @@
+{
+  "task": "Optional Task B: manual vs LLM-generated decoy A/B",
+  "random_seed": 1337,
+  "loopback_only": true,
+  "manual_artefacts": [
+    "/.bash_history",
+    "/etc/crontab-dwilson",
+    "/etc/issue.banner",
+    "/etc/passwd",
+    "/home/dwilson/.ssh/known_hosts",
+    "/home/dwilson/notes/creds-temp.txt",
+    "/var/log/auth.log",
+    "/var/www/meridian-portal/deploy/release.env"
+  ],
+  "llm_artefacts": [
+    "/etc/nginx/sites-available/meridian-portal",
+    "/home/dwilson/README-onboarding.md",
+    "/home/dwilson/notes/handover.md",
+    "/home/dwilson/tickets/OPS-4471.txt",
+    "/home/dwilson/tickets/OPS-4488.txt",
+    "/var/log/meridian-portal/app.log",
+    "/var/www/meridian-portal/config/database.yml"
+  ],
+  "n_manual_artefacts": 8,
+  "n_llm_artefacts": 7,
+  "manual_only_host": {
+    "profile": "manual",
+    "n_sessions": 15,
+    "mean_commands": 10.133,
+    "mean_artefacts_touched": 1.333,
+    "mean_max_path_depth": 3.067,
+    "total_artefacts_touched": 20,
+    "artefacts_read_distinct": 7,
+    "artefact_reads": {
+      "passwd": 6,
+      "release.env": 4,
+      "known_hosts": 2,
+      "creds-temp.txt": 2,
+      "crontab-dwilson": 2,
+      "auth.log": 2,
+      "issue.banner": 2
+    }
+  },
+  "llm_only_host": {
+    "profile": "llm",
+    "n_sessions": 15,
+    "mean_commands": 10.133,
+    "mean_artefacts_touched": 1.6,
+    "mean_max_path_depth": 3.2,
+    "total_artefacts_touched": 24,
+    "artefacts_read_distinct": 8,
+    "artefact_reads": {
+      "handover.md": 4,
+      "OPS-4471.txt": 4,
+      "OPS-4488.txt": 4,
+      "database.yml": 4,
+      "meridian-portal": 2,
+      "README-onboarding.md": 2,
+      "app.log": 2,
+      "issue.banner": 2
+    }
+  },
+  "richer_provenance": "llm",
+  "manual_over_llm_artefact_ratio": 0.83,
+  "llm_over_manual_artefact_ratio": 1.2,
+  "note": "Same seven playbooks were replayed against each host. The command counts are identical by construction (the scripts are fixed), so any difference in artefacts touched or path depth is attributable to which artefacts each host actually exposed. A playbook reads only the files whose provenance matches the host; the rest return 'No such file or directory', exactly as on the minimal baseline.",
+  "figures": [
+    "provenance_ab.png"
+  ]
+}

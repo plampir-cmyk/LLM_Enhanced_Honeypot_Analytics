@@ -1,0 +1,13 @@
+TICKET OPS-4488  [OPEN]
+Opened : 2024-03-05 by dwilson
+Host   : web-prod-03
+
+Summary: nginx returns intermittent 502s on /api/track after the 2.4.1
+deploy. Suspect upstream keepalive exhaustion under burst traffic.
+
+Next steps:
+ - capture error_log during a burst (see /var/log/nginx/meridian-portal.error.log)
+ - try raising keepalive in the upstream block from 16 to 32
+ - if it persists, roll back to 2.4.0 via deploy/rollout.sh
+
+Assigned: dwilson. Watcher: pmartin.

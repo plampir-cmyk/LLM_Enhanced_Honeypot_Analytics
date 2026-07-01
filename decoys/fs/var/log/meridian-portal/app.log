@@ -1,0 +1,4 @@
+2024-03-07T08:01:12Z INFO  meridian-portal v2.4.1 booted (pid 8120) on web-prod-03
+2024-03-07T08:01:12Z INFO  db pool connected host=10.20.4.41 db=meridian user=portal_app
+2024-03-07T08:03:40Z WARN  slow query 1840ms: SELECT * FROM shipments WHERE status='pending'
+2024-03-07T09:22:07Z INFO  deploy hook received from svc-deploy release=2.4.1

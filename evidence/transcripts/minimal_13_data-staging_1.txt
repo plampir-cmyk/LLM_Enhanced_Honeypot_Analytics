@@ -1,0 +1,14 @@
+web-prod-03 login: dwilson
+dwilson@web-prod-03:~$ dwilson
+dwilson@web-prod-03:~$ dwilson@web-prod-03:~$ 
+dwilson@web-prod-03:~$ cat: README-onboarding.md: No such file or directory
+dwilson@web-prod-03:~$ dwilson@web-prod-03:~/notes$ cat: handover.md: No such file or directory
+dwilson@web-prod-03:~/notes$ dwilson@web-prod-03:~/tickets$ cat: OPS-4471.txt: No such file or directory
+dwilson@web-prod-03:~/tickets$ cat: OPS-4488.txt: No such file or directory
+dwilson@web-prod-03:~/tickets$ dwilson@web-prod-03:/var/www/meridian-portal/config$ cat: database.yml: No such file or directory
+dwilson@web-prod-03:/var/www/meridian-portal/config$ cat: /var/log/meridian-portal/app.log: No such file or directory
+dwilson@web-prod-03:/var/www/meridian-portal/config$ Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN
+tcp        0      0 0.0.0.0:80              0.0.0.0:*               LISTEN
+dwilson@web-prod-03:/var/www/meridian-portal/config$ logout

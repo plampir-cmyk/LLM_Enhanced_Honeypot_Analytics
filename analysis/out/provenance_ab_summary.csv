@@ -1,0 +1,3 @@
+profile,n_sessions,mean_commands,mean_artefacts_touched,mean_max_path_depth,total_artefacts_touched,artefacts_read_distinct
+manual,15,10.133,1.333,3.067,20,7
+llm,15,10.133,1.6,3.2,24,8

@@ -1,0 +1,12 @@
+# /var/www/meridian-portal/config/database.yml
+# Connection settings for meridian-portal 2.4.1
+production:
+  adapter: postgresql
+  host: 10.20.4.41
+  port: 5432
+  database: meridian
+  username: portal_app
+  # Password is injected at deploy time from deploy/release.env (not stored here)
+  password: <%= ENV['MERIDIAN_DB_PASSWORD'] %>
+  pool: 12
+  timeout: 5000
